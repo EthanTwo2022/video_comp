@@ -104,10 +104,26 @@ Available presets (fast → slow):
 
 `ultrafast` · `superfast` · `veryfast` · `faster` · `fast` · **`medium`** · `slow` · `slower` · `veryslow`
 
+### Trimming (Time Range)
+
+Extract a specific time range while compressing:
+
+```bash
+# Keep only 10s–20s
+python compress_video.py -ss 10 -to 20 "video.webm"
+
+# From 1:30 to end
+python compress_video.py -ss 1:30 "video.webm"
+
+# First 45 seconds only
+python compress_video.py -to 45 "video.webm"
+```
+
 ### Full Example
 
 ```bash
 python compress_video.py --crf 20 --preset slow -o ~/Desktop "experiment.webm"
+python compress_video.py -ss 10 -to 20 --crf 28 "recording.webm"
 ```
 
 ---
@@ -115,7 +131,8 @@ python compress_video.py --crf 20 --preset slow -o ~/Desktop "experiment.webm"
 ## CLI Reference
 
 ```
-usage: compress_video.py [-h] [-o OUTPUT_DIR] [--crf CRF] [--preset PRESET] input [input ...]
+usage: compress_video.py [-h] [-o OUTPUT_DIR] [--crf CRF] [--preset PRESET]
+                        [-ss START] [-to END] input [input ...]
 
 positional arguments:
   input                 Input video file(s)
@@ -125,6 +142,8 @@ options:
   -o, --output-dir DIR  Output directory (default: ~/Videos/compressedmp4)
   --crf N               CRF value 0-51, lower = better quality (default: 23)
   --preset P            Encoding speed preset (default: medium)
+  -ss START             Start time (e.g. 10, 0:10, 00:00:10)
+  -to END               End time (e.g. 20, 0:20, 00:00:20)
 ```
 
 ---

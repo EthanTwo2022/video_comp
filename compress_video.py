@@ -18,6 +18,8 @@ def compress_video(
     output_dir: str = DEFAULT_OUTPUT_DIR,
     crf: int = DEFAULT_CRF,
     preset: str = DEFAULT_PRESET,
+    ss: str = None,
+    to: str = None,
 ) -> str:
     """Compress a video file to MP4 format.
 
@@ -44,7 +46,12 @@ def compress_video(
     cmd = [
         "ffmpeg",
         "-y",
-        "-i", input_path,
+    ]
+    if ss is not None:
+        cmd += ["-ss", str(ss)]
+    if to is not None:
+        cmd += ["-to", str(to)]
+    cmd += ["-i", input_path,
         "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2",
         "-c:v", "libx264",
         "-crf", str(crf),
@@ -97,10 +104,18 @@ def main():
         ],
         help=f"Encoding preset (default: {DEFAULT_PRESET})",
     )
+    parser.add_argument(
+        "-ss", default=None,
+        help="Start time (e.g. 10, 0:10, 00:00:10)",
+    )
+    parser.add_argument(
+        "-to", default=None,
+        help="End time (e.g. 20, 0:20, 00:00:20)",
+    )
     args = parser.parse_args()
 
     for input_file in args.input:
-        compress_video(input_file, args.output_dir, args.crf, args.preset)
+        compress_video(input_file, args.output_dir, args.crf, args.preset, args.ss, args.to)
 
 
 if __name__ == "__main__":
